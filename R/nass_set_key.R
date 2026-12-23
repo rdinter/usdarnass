@@ -71,16 +71,12 @@ nass_set_key <- function(key = NULL, overwrite = FALSE) {
       }
       message("Your original .Renviron will be backed up and stored in your ",
               "R HOME directory if needed.")
-      oldenv <- tryCatch(utils::read.table(paste0(Sys.getenv("HOME"),
-                                                  "/.Renviron"),
-                                           stringsAsFactors = FALSE),
-                         error = function(e) data.frame(V1 = ""))
-      newenv <- oldenv[-grep("NASS_KEY", oldenv),]
-      upenv  <- append(newenv, paste("NASS_KEY=", "'", key, "'", sep = ""))
-      
-      utils::write.table(upenv, paste0(Sys.getenv("HOME"),"/.Renviron"),
-                         quote = FALSE, sep = "\n",
-                         col.names = FALSE, row.names = FALSE)
+      renviron <- paste0(Sys.getenv("HOME"), "/.Renviron")
+      oldenv <- readLines(renviron, warn = FALSE)
+      # Drop only existing NASS_KEY lines, keep everything else untouched
+      newenv <- oldenv[!grepl("^\\s*NASS_KEY\\s*=", oldenv)]
+      upenv  <- c(newenv, paste0("NASS_KEY=", "'", key, "'"))
+      writeLines(upenv, renviron)
       message(paste0('Your API key has been stored in your .Renviron and can',
                      ' be accessed by Sys.getenv("NASS_KEY")'))
       

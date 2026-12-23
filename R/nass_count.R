@@ -146,7 +146,7 @@ nass_count <- function(source_desc = NULL,
   calls[[1]] <- as.name("args_list")
   arguments  <- eval.parent(calls)
   
-  temp     <- httr::GET("http://quickstats.nass.usda.gov/api/get_counts/",
+  temp     <- httr::GET("https://quickstats.nass.usda.gov/api/get_counts/",
                         query = arguments)
   tt       <- check_response(temp)
 

@@ -162,6 +162,19 @@ check_key <- function(x){
 
 # Check GET resposne from the page, decide if "count" (number) or "data"
 check_response <- function(x){
+  status <- x[["status_code"]]
+  if (status %in% c(403, 429)) {
+    stop(paste0("Quick Stats refused the request (HTTP ", status, "), ",
+                "probably rate limiting; wait and retry."), call. = FALSE)
+  } else if (status >= 500) {
+    stop(paste0("Quick Stats server error (HTTP ", status, "); ",
+                "the service may be down or overloaded, wait and retry."),
+         call. = FALSE)
+  } else if (!status %in% c(200, 400, 401, 413, 415)) {
+    stop(paste0("Unexpected response from Quick Stats (HTTP ", status, ")."),
+         call. = FALSE)
+  }
+
   if (x[["status_code"]] == 400) {
     warning(paste0("Bad request - invalid query: error ", x[["status_code"]],
                    ". There is an error in the query string, such as wrong ",

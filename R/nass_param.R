@@ -66,7 +66,7 @@ nass_param <- function(param = NULL,
   arguments  <- eval.parent(calls)
   
   
-  base_url <- paste0("http://quickstats.nass.usda.gov/api/get_param_values/")
+  base_url <- paste0("https://quickstats.nass.usda.gov/api/get_param_values/")
   temp_url <- httr::modify_url(base_url, query = arguments)
 
   if (!is.null(param)) {

@@ -84,7 +84,7 @@ nass_data <- function(source_desc = NULL,
   calls[[1]] <- as.name("args_list")
   arguments  <- eval.parent(calls)
   
-  temp     <- httr::GET("http://quickstats.nass.usda.gov/api/api_GET",
+  temp     <- httr::GET("https://quickstats.nass.usda.gov/api/api_GET",
                         query = arguments)
   tt       <- check_response(temp)
   
