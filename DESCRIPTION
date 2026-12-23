@@ -23,7 +23,7 @@ Suggests:
     rmarkdown,
     dplyr,
     tidyr,
-    testthat (>= 2.1.0)
+    testthat (>= 3.1.7)
 VignetteBuilder: knitr
 Authors@R: 
     c(person(given = "Robert",
