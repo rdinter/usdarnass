@@ -1,9 +1,6 @@
 
 # usdarnass
 
-[![Travis-CI Build
-Status](https://travis-ci.org/rdinter/usdarnass.svg?branch=master)](https://travis-ci.org/rdinter/usdarnass)
-
 [![CRAN Last Release](https://www.r-pkg.org/badges/version-last-release/usdarnass)](https://cran.r-project.org/package=usdarnass)
 
 [![CRAN
@@ -45,12 +42,12 @@ library("usdarnass")
 # Usage
 
 See the [Get
-started](http://robertdinterman.com/usdarnass/articles/usdarnass)
+started](https://www.robertdinterman.com/usdarnass/articles/usdarnass.html)
 article for a more in depth discussion of the package features.
 
 # Documentation
 
-See the [documentation site](http://robertdinterman.com/usdarnass/).
+See the [documentation site](https://www.robertdinterman.com/usdarnass/).
 
 # See Also
 
@@ -58,8 +55,8 @@ There are other `R` packages that work with USDA Quick Stats that may be
 more useful to others:
 
   - [emraher/rnass](https://github.com/emraher/rnass)
-  - [potterzot/rnassqs](https://github.com/potterzot/rnassqs)
+  - [econpotter/rnassqs](https://github.com/econpotter/rnassqs)
 
 If you are interested in download all of the Quick Stats data to your
-local machine, then their [FTP](ftp://ftp.nass.usda.gov/quickstats/)
+local machine, then their [datasets](https://www.nass.usda.gov/datasets)
 site is the best option for downloading all.

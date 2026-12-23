@@ -10,7 +10,6 @@ URL: https://github.com/rdinter/usdarnass
 BugReports: https://github.com/rdinter/usdarnass/issues
 License: GPL-3
 Encoding: UTF-8
-LazyData: true
 Imports: httr,
     jsonlite,
     methods,

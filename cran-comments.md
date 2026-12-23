@@ -1,24 +1,26 @@
-## Resubmission
+## Release summary
 
-This is a resubmission that has made two major corrections:
+This is a bug-fix update (0.1.0 -> 0.1.2; 0.1.1 was never submitted to CRAN).
 
-1. Expnaded all of the acronyms used in the documentation.
-2. Does not change working directories or write to a user's workspace by default. The `nass_set_key()` is the main culprit for this and no has a default to not overwrite an existing .Renviron file with the API key needed for the package.
+* `nass_set_key(overwrite = TRUE)` no longer erases the rest of a user's
+  `.Renviron` when it has no existing `NASS_KEY` line.
+* Clear error messages for rate limiting (HTTP 403/429), server errors (5xx)
+  and other unexpected responses from the Quick Stats API.
+* API requests now use https; outdated URLs in the documentation were updated.
 
-## Release Summary
-
-This is the first release of 'usdarnass'. 'usdarnass' provides an interface to the Quick Stats API from the United States Department of Agriculture (USDA). The API requires a key to make any queries, which restricts this package's usage to those that have an API key. There are no restrictions from the USDA to obtain a key.
+Tests that write files use a temporary directory only. Tests that need an API
+key or network access are skipped on CRAN; the others use mocked responses.
+Vignettes only evaluate code when an API key is present, so they do not make
+network calls on CRAN.
 
 ## Test environments
-* local ubuntu 18.04.1, R 3.6.0
-* ubuntu 14.04.5 (on travis-ci), R 3.5.2
+
+* local Ubuntu 26.04.1 LTS, R 4.6.2
 
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes
 
-* This is a new release.
-
 ## Reverse dependencies
 
-This is a new release, so there are no reverse dependencies.
+There are no reverse dependencies.

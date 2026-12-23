@@ -20,7 +20,7 @@ opts_chunk$set(
 
 # Introduction
 
-Each successful call of the `nass_data()` command will return a data.frame object with 39 variables, although a handful of these variables will have the same value for each observation in the data.frame due to the nature of setting parameters for a query. The resulting data.frame is of the [long variety](http://vita.had.co.nz/papers/tidy-data.html) with the `Value` variable as the numerical variable of interest for the query.
+Each successful call of the `nass_data()` command will return a data.frame object with 39 variables, although a handful of these variables will have the same value for each observation in the data.frame due to the nature of setting parameters for a query. The resulting data.frame is of the [long variety](https://doi.org/10.18637/jss.v059.i10) with the `Value` variable as the numerical variable of interest for the query.
 
 ## Official USDA Objects
 

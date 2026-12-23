@@ -4,7 +4,7 @@
 #'   your code. After you have installed your key, it can be called any time by
 #'   typing \code{Sys.getenv("NASS_KEY")} and can be used in package functions
 #'   by simply typing NASS_KEY. If you do not have an \code{.Renviron} file, the
-#'   function will create on for you. If you already have an \code{.Renviron}
+#'   function will create one for you. If you already have an \code{.Renviron}
 #'   file, the function will append the key to your existing file, while making
 #'   a backup of your original file for disaster recovery purposes.
 #' @param key The API key provided to you from NASS formatted in quotes. A key
@@ -15,8 +15,8 @@
 #' @examples
 #'
 #' \dontrun{
-#' set_nass_key("abcd012345678901234567890123456789")
-#' # First time, relead your enviornment so you can use the key without
+#' nass_set_key("abcd012345678901234567890123456789")
+#' # First time, reload your environment so you can use the key without
 #' # restarting R.
 #' readRenviron("~/.Renviron")
 #' # You can check it with:
@@ -26,7 +26,7 @@
 #' \dontrun{
 #' # If you need to overwrite an existing key:
 #' nass_set_key("abcd012345678901234567890123456789", overwrite = TRUE)
-#' # First time, relead your enviornment so you can use the key without
+#' # First time, reload your environment so you can use the key without
 #' # restarting R.
 #' readRenviron("~/.Renviron")
 #' # You can check it with:

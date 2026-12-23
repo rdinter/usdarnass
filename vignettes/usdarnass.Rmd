@@ -160,7 +160,7 @@ Every query with `nass_data()` has a 50,000 limit of observations. In order to d
 nass_count()
 ```
 
-Here we see how many observations are currently in the Quick Stats as of `r Sys.Date()`. Clearly, the entire data can not be downloaded with a query of their API. If you are concerned about downloading all of the Quick Stats data, then it would be more efficient to use their ftp site [ftp://ftp.nass.usda.gov/quickstats/](ftp://ftp.nass.usda.gov/quickstats/).
+Here we see how many observations are currently in the Quick Stats as of `r Sys.Date()`. Clearly, the entire data can not be downloaded with a query of their API. If you are concerned about downloading all of the Quick Stats data, then it would be more efficient to use their bulk download files at [https://www.nass.usda.gov/datasets](https://www.nass.usda.gov/datasets).
 
 By way of another example, we can look at how many observations are available related to agricultural land at the county level:
 
